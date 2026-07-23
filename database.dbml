@@ -1,0 +1,165 @@
+// Currículo Online API
+// Importe este arquivo em https://dbdiagram.io
+
+Enum gender {
+  MASCULINO
+  FEMININO
+}
+
+Enum marital_status {
+  SOLTEIRO
+  CASADO
+  VIUVO
+  DIVORCIADO
+}
+
+Enum education_level {
+  ANALFABETO
+  FUNDAMENTAL
+  MEDIO
+  GRADUACAO
+  ESPECIALIZACAO
+  MESTRADO
+  DOUTORADO
+}
+
+Enum course_modality {
+  PRESENCIAL
+  ONLINE
+  HIBRIDO
+}
+
+Enum skill_category {
+  SOFT_SKILL
+  HARD_SKILL
+}
+
+Table users {
+  id uuid [pk, not null, note: 'Gerado pela aplicação ou pelo PostgreSQL']
+  email varchar(255) [not null, unique]
+  password_hash varchar(255) [not null, note: 'Nunca armazenar a senha em texto puro']
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+Table personal_data {
+  id uuid [pk, not null]
+  user_id uuid [not null, unique]
+  cpf varchar(11) [not null, unique, note: 'Somente números']
+  full_name varchar(150) [not null]
+  birth_date date [not null]
+  gender gender [not null]
+  nationality varchar(100) [not null]
+  marital_status marital_status [not null]
+  place_of_birth varchar(120) [not null, note: 'Naturalidade']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+Table addresses {
+  id uuid [pk, not null]
+  personal_data_id uuid [not null, unique]
+  postal_code varchar(8) [not null, note: 'CEP somente com números']
+  street varchar(150) [not null]
+  number varchar(20) [not null]
+  complement varchar(100)
+  neighborhood varchar(100) [not null]
+  city varchar(100) [not null]
+  state char(2) [not null, note: 'Sigla da UF']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+Table contacts {
+  id uuid [pk, not null]
+  personal_data_id uuid [not null, unique]
+  mobile_phone varchar(20) [not null]
+  landline_phone varchar(20)
+  message_phone varchar(20) [note: 'Telefone para recado']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+Table experiences {
+  id uuid [pk, not null]
+  user_id uuid [not null]
+  company_name varchar(150) [not null]
+  job_title varchar(120) [not null]
+  department varchar(120)
+  start_date date [not null]
+  end_date date [note: 'Nulo para experiência atual']
+  is_current boolean [not null, default: false]
+  description text
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (user_id, start_date)
+  }
+}
+
+Table educations {
+  id uuid [pk, not null]
+  user_id uuid [not null]
+  institution varchar(150)
+  course_name varchar(150) [note: 'Curso ou nome da formação']
+  is_completed boolean [not null, default: false]
+  completion_year smallint
+  level education_level [not null]
+  description text
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (user_id, level)
+  }
+}
+
+Table courses {
+  id uuid [pk, not null]
+  user_id uuid [not null]
+  institution varchar(150) [not null]
+  course_name varchar(150) [not null]
+  course_type varchar(80) [not null, note: 'Ex.: técnico, extensão, profissionalizante ou certificação']
+  modality course_modality [not null]
+  workload_hours int [note: 'Carga horária total']
+  completion_year smallint
+  description text
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (user_id, course_name)
+  }
+}
+
+Table skills {
+  id uuid [pk, not null]
+  name varchar(100) [not null]
+  category skill_category [not null]
+  created_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (name, category) [unique]
+  }
+}
+
+Table user_skills {
+  user_id uuid [not null]
+  skill_id uuid [not null]
+  created_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (user_id, skill_id) [pk]
+  }
+}
+
+Ref: personal_data.user_id - users.id [delete: cascade]
+Ref: addresses.personal_data_id - personal_data.id [delete: cascade]
+Ref: contacts.personal_data_id - personal_data.id [delete: cascade]
+Ref: experiences.user_id > users.id [delete: cascade]
+Ref: educations.user_id > users.id [delete: cascade]
+Ref: courses.user_id > users.id [delete: cascade]
+Ref: user_skills.user_id > users.id [delete: cascade]
+Ref: user_skills.skill_id > skills.id [delete: cascade]
