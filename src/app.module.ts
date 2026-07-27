@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { databaseOptions } from './config/datasource';
+import { UsuariosModule } from './modules/usuarios/usuarios.module';
 
 @Module({
    imports: [
@@ -14,7 +15,8 @@ import { databaseOptions } from './config/datasource';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: () => databaseOptions()
-    })
+    }),
+    UsuariosModule
   ],
   controllers: [AppController],
   providers: [AppService],
