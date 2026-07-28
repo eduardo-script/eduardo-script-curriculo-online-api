@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { Repository } from 'typeorm';
+import { ILike, Repository } from 'typeorm';
 import { UsuarioModel } from './usuario.model';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UsuarioRequestDto } from './dto/usuario_request.dto';
@@ -53,6 +53,16 @@ export class UsuariosService {
 
         if(!usuario) throw new NotFoundException("Usuario não encontrado!")
         return usuario    
+    }
+
+    async filtrar(data: {id: string, email: string})
+    :Promise<UsuarioModel | null> {
+        let result
+        if(data.id) 
+            result = await this.usuarioRepository.findOneBy({id:data.id})
+        if(data.email) 
+            result = await this.usuarioRepository.findOneBy({email:data.email})
+        return result
     }
 
     async ativarOuDesativarUsuario(usuarioId:string):Promise<void> {}
