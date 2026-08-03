@@ -1,4 +1,35 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { Repository } from 'typeorm';
+import { CandidatoModel } from './candidato.model';
+import { InjectRepository } from '@nestjs/typeorm';
+import { UsuariosService } from '../usuarios/usuarios.service';
+import { CandidatoRequestDto } from './dto/candidato_request.dto';
 
 @Injectable()
-export class CandidatoService {}
+export class CandidatoService {
+    
+    constructor(
+        @InjectRepository(CandidatoModel)
+        private readonly candidatoRepository: Repository<CandidatoModel>,
+        private readonly usuarioService: UsuariosService
+    ){}
+
+    async adicionarDados(idUsuario: string, 
+        request: CandidatoRequestDto):Promise<void> {
+        const usuario = await this.usuarioService
+            .buscarUsuarioPeloId(idUsuario)
+        
+            const candidato = this.candidatoRepository.create({
+            cpf: request.cpf,
+            estadoCivil: request.estadoCivil,
+            dataNascimento: request.dataNascimento,
+            nomeCompleto: request.nome,
+            sexo: request.sexo,
+            usuario
+        })    
+
+        await this.candidatoRepository.save(candidato)
+    }
+
+    async carregarDadosPeloUsuario(usuarioId: string):Promise<void> {}
+}
