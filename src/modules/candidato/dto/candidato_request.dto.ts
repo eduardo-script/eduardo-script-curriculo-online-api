@@ -1,4 +1,4 @@
-import { IsDate, IsEnum, isEnum, IsNotEmpty, MaxDate, MinDate, MinLength, ValidationArguments } from "class-validator"
+import { IsDate, IsEnum, IsNotEmpty, MaxDate, MinLength, ValidationArguments } from "class-validator"
 import { EstadoCivil } from "../estado_civil.enun"
 import { Sexo } from "../sexo.enun"
 import { Type } from "class-transformer"
@@ -35,4 +35,7 @@ export class CandidatoRequestDto {
     @IsNotEmpty({message: "Campo ESTADO CIVIL é obrigatório"})
     @IsEnum(EstadoCivil)
     estadoCivil: EstadoCivil
+
+    @IsNotEmpty()
+    usuarioId: string
 }

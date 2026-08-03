@@ -11,7 +11,7 @@ export class CriarTabelaCandidato1785260619788 implements MigrationInterface {
                 dt_nascimento DATE NOT NULL,
                 sexo VARCHAR(15) NOT NULL DEFAULT 'OUTROS',
                 est_civil VARCHAR(25) NOT NULL DEFAULT 'SOLTEIRO',
-                usuario_id VARCHAR(150) NOT NULL,
+                usuario_id UUID NOT NULL,
                 CONSTRAINT fk_usuario_candidato FOREIGN KEY (usuario_id) 
                     REFERENCES usuarios(id) ON UPDATE NO ACTION 
                     ON DELETE CASCADE

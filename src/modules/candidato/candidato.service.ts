@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { CandidatoModel } from './candidato.model';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -31,5 +31,19 @@ export class CandidatoService {
         await this.candidatoRepository.save(candidato)
     }
 
-    async carregarDadosPeloUsuario(usuarioId: string):Promise<void> {}
+    async carregarDadosPeloUsuario(usuarioId: string):Promise<CandidatoModel> {
+        const candidato = await this.candidatoRepository.findOne({
+            where: {
+                usuario: {
+                    id: usuarioId
+                }
+            },
+            relations: {
+                usuario: true
+            }
+        })
+
+        if(!candidato)throw new NotFoundException("Nenhum candidato encontrado")
+        return candidato
+    }
 }
