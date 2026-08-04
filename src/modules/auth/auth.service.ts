@@ -13,7 +13,9 @@ export class AuthService {
         const usuario = await this.usuarioService
             .buscarUsuarioPeloEmail(request.email)
         
-        if(await bcrypt.compare(request.senha, usuario.senha)) {
+        const confirmaSenha = await bcrypt.compare(request.senha, usuario.senha)
+        
+        if(!confirmaSenha) {
             throw new BadRequestException("Usuário ou senha inválida")
         }
 
