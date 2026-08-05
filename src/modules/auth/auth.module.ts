@@ -4,22 +4,25 @@ import { UsuariosModule } from '../usuarios/usuarios.module';
 import { AuthService } from './auth.service';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AuthGuard } from 'src/guards/auth_guard';
 
 @Module({
   imports: [
     UsuariosModule, 
-    JwtModule.registerAsync({
+JwtModule.registerAsync({
+      global: true,
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        global: true,
-        secret: config.get<string>("JWT_SECRET"),
+        secret: config.getOrThrow<string>('JWT_SECRET'),
         signOptions: {
-          expiresIn: "1h"
-        }
-      }) 
-  })],
+          expiresIn: '1h',
+        },
+      }),
+    }) 
+  ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [AuthService, AuthGuard],
+  exports: [AuthGuard, JwtModule]
 })
 export class AuthModule {}
