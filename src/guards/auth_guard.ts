@@ -1,6 +1,5 @@
-import { CanActivate, ExecutionContext, UnauthorizedException } from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { Observable } from "rxjs";
 import { Request } from 'express';
 
 export interface UsuarioAutenticado {
@@ -11,6 +10,7 @@ export interface RequisicaoAutenticada extends Request {
     usuario: UsuarioAutenticado
 }
 
+@Injectable()
 export class AuthGuard implements CanActivate {
     
     constructor(
@@ -22,29 +22,28 @@ export class AuthGuard implements CanActivate {
   ): Promise<boolean> {
     const requisicao =
       context.switchToHttp().getRequest<RequisicaoAutenticada>();
+      const token = this.extrairToken(requisicao);
 
-    const token = this.extrairToken(requisicao);
+        if (!token) {
+            throw new UnauthorizedException(
+                'Token de autenticação não informado',
+            );
+        }
 
-    if (!token) {
-      throw new UnauthorizedException(
-        'Token de autenticação não informado',
-      );
-    }
+        try {
+        const payload =
+            await this.jwtService.verifyAsync<UsuarioAutenticado>(
+            token,
+            );
 
-    try {
-      const payload =
-        await this.jwtService.verifyAsync<UsuarioAutenticado>(
-          token,
+        requisicao.usuario = payload;
+
+        return true;
+        } catch {
+        throw new UnauthorizedException(
+            'Token inválido ou expirado',
         );
-
-      requisicao.usuario = payload;
-
-      return true;
-    } catch {
-      throw new UnauthorizedException(
-        'Token inválido ou expirado',
-      );
-    }
+        }
   }
 
     private extrairToken(requisicao: Request) {
