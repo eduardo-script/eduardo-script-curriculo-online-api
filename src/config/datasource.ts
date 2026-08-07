@@ -9,9 +9,12 @@ export function databaseOptions(): DataSourceOptions {
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
+<<<<<<< HEAD
     entities: [
       join(__dirname, '..', 'modules', '**','*.model{.ts,.js}'),
     ],
+=======
+>>>>>>> feature/configurar-projeto
     migrations: [
       join(__dirname, '..', 'migrations', '*{.ts,.js}'),
     ],
