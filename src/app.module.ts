@@ -7,8 +7,12 @@ import { databaseOptions } from './config/datasource';
 <<<<<<< HEAD
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
 import { CandidatoModule } from './modules/candidato/candidato.module';
+<<<<<<< HEAD
 =======
 >>>>>>> feature/configurar-projeto
+=======
+import { AuthModule } from './modules/auth/auth.module';
+>>>>>>> feature/autenticar-usuario
 
 @Module({
    imports: [
@@ -22,10 +26,15 @@ import { CandidatoModule } from './modules/candidato/candidato.module';
 <<<<<<< HEAD
     }),
     UsuariosModule,
+<<<<<<< HEAD
     CandidatoModule
 =======
     })
 >>>>>>> feature/configurar-projeto
+=======
+    CandidatoModule,
+    AuthModule
+>>>>>>> feature/autenticar-usuario
   ],
   controllers: [AppController],
   providers: [AppService],
