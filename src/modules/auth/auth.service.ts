@@ -9,8 +9,8 @@ import { AuthResponseDto } from './dto/auth_response.dto';
 export class AuthService {
     constructor(
         private readonly usuarioService: UsuariosService,
-        private readonly jwtService: JwtService
-    ){}
+        private readonly jwtService: JwtService,
+        ) {}
 
     async logarUsuario(request: UsuarioRequestDto):Promise<AuthResponseDto> {
         const usuario = await this.usuarioService
