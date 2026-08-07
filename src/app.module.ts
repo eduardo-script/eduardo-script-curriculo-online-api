@@ -12,6 +12,7 @@ import { CandidatoModule } from './modules/candidato/candidato.module';
 >>>>>>> feature/configurar-projeto
 =======
 import { AuthModule } from './modules/auth/auth.module';
+import { EscolaridadesModule } from './modules/escolaridades/escolaridades.module';
 >>>>>>> feature/autenticar-usuario
 
 @Module({
@@ -27,7 +28,8 @@ import { AuthModule } from './modules/auth/auth.module';
     }),
     UsuariosModule,
 <<<<<<< HEAD
-    CandidatoModule
+    CandidatoModule,
+EscolaridadesModule
 =======
     })
 >>>>>>> feature/configurar-projeto
